@@ -2,6 +2,8 @@ import { countsTowardTotals } from "@/types/transaction";
 import { useRecurringExpenses } from "@/hooks/useRecurringExpenses";
 import { RecurringExpensesCard } from "@/components/reports/RecurringExpensesCard";
 import { MemberSpendingChart, BalanceEvolutionChart, TopExpensesCard, MonthProjectionCard } from "@/components/reports/AdvancedCharts";
+import { useImportedExpenses } from "@/hooks/useImportedExpenses";
+import { importedMonthSummary } from "@/lib/importedExpenses";
 import { spendingByMember, cumulativeBalance, topExpenses, monthProjection } from "@/lib/reports";
 import { useAuth } from "@/contexts/AuthContext";
 import { useState, useMemo } from "react";
@@ -68,7 +70,11 @@ export default function Reports() {
   const memberData = useMemo(() => spendingByMember(periodTransactions, memberList, parseInt(period)), [periodTransactions, memberList, period]);
   const balanceData = useMemo(() => cumulativeBalance(transactions, parseInt(period)), [transactions, period]);
   const top10 = useMemo(() => topExpenses(periodTransactions), [periodTransactions]);
-  const projection = useMemo(() => monthProjection(transactions), [transactions]);
+  const { occurrences: imported } = useImportedExpenses();
+  const projection = useMemo(() => {
+    const d = new Date();
+    return monthProjection(transactions, d, importedMonthSummary(imported, d.getFullYear(), d.getMonth()).pending);
+  }, [transactions, imported]);
 
   const summary = useMemo(() => {
     const income = periodTransactions

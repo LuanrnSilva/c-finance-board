@@ -85,8 +85,8 @@ export function topExpenses(transactions: Transaction[], n = 10) {
     .slice(0, n);
 }
 
-/** Current-month projection: spent up to today + installments already generated for later this month. */
-export function monthProjection(transactions: Transaction[], today: Date = new Date()) {
+/** Current-month projection: spent up to today + installments already generated for later this month + unpaid imported expenses. */
+export function monthProjection(transactions: Transaction[], today: Date = new Date(), importedPending = 0) {
   const todayStr = formatLocalDate(today);
   const month = transactions.filter(
     (t) => countsTowardTotals(t) && t.type === "expense" && isSameMonth(t.date, today.getFullYear(), today.getMonth())
@@ -95,5 +95,5 @@ export function monthProjection(transactions: Transaction[], today: Date = new D
   const futureInstallments = month
     .filter((t) => t.date > todayStr && t.installment_total != null)
     .reduce((s, t) => s + t.amount, 0);
-  return { spentToDate, futureInstallments, projected: spentToDate + futureInstallments };
+  return { spentToDate, futureInstallments, importedPending, projected: spentToDate + futureInstallments + importedPending };
 }

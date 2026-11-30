@@ -1,3 +1,4 @@
+import type { CardEditUpdates } from "@/components/cards/EditCardLimitDialog";
 import { cn } from "@/lib/utils";
 import { networkLabel } from "@/lib/cardNetworks";
 import { EditCardLimitDialog } from "@/components/cards/EditCardLimitDialog";
@@ -12,7 +13,7 @@ interface CreditCardWidgetProps {
   color?: string | null;
   network?: string | null;
   alias?: string | null;
-  onUpdateLimit?: (id: string, updates: { credit_limit: number }) => Promise<{ success: boolean }>;
+  onUpdateLimit?: (id: string, updates: Partial<CardEditUpdates>) => Promise<{ success: boolean }>;
 }
 
 const brandConfig: Record<string, { gradient: string; logo: string }> = {
@@ -64,6 +65,9 @@ export function CreditCardWidget({
           cardId={id}
           cardName={name}
           currentLimit={limit}
+          color={color}
+          network={network}
+          alias={alias}
           onUpdate={onUpdateLimit}
         />
       )}

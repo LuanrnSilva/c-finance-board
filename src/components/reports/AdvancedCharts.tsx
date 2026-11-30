@@ -75,13 +75,13 @@ export function TopExpensesCard({ items, categoryName }: { items: Transaction[];
   );
 }
 
-export function MonthProjectionCard({ spentToDate, futureInstallments, projected }: { spentToDate: number; futureInstallments: number; projected: number }) {
-  const data = [{ name: "Mês atual", "Gasto até hoje": spentToDate, "Parcelas a vencer": futureInstallments }];
+export function MonthProjectionCard({ spentToDate, futureInstallments, importedPending = 0, projected }: { spentToDate: number; futureInstallments: number; importedPending?: number; projected: number }) {
+  const data = [{ name: "Mês atual", "Gasto até hoje": spentToDate, "Parcelas a vencer": futureInstallments, "Importados a pagar": importedPending }];
   return (
     <Card>
       <CardHeader>
         <CardTitle className="text-lg">Projeção do mês</CardTitle>
-        <CardDescription>Gasto até hoje + parcelas já lançadas para o resto do mês</CardDescription>
+        <CardDescription>Gasto até hoje + parcelas lançadas e gastos importados ainda a pagar</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         <p className="text-2xl font-bold">{brl(projected)}</p>
@@ -92,7 +92,8 @@ export function MonthProjectionCard({ spentToDate, futureInstallments, projected
             <Tooltip formatter={(v: number) => brl(v)} contentStyle={tooltipStyle} />
             <Legend />
             <Bar dataKey="Gasto até hoje" stackId="a" fill="hsl(var(--destructive))" />
-            <Bar dataKey="Parcelas a vencer" stackId="a" fill="hsl(var(--warning))" radius={[0, 4, 4, 0]} />
+            <Bar dataKey="Parcelas a vencer" stackId="a" fill="hsl(var(--warning))" />
+            <Bar dataKey="Importados a pagar" stackId="a" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>

@@ -1,6 +1,7 @@
 import { countsTowardTotals } from "@/types/transaction";
 import { useMemo, useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { ImportedSummary } from "@/components/dashboard/ImportedSummary";
 import { GoalsSummary } from "@/components/dashboard/GoalsSummary";
 import { BudgetProgress } from "@/components/dashboard/BudgetProgress";
 import { useRecurringExpenses } from "@/hooks/useRecurringExpenses";
@@ -196,6 +197,7 @@ export default function Dashboard() {
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <BudgetProgress transactions={transactions} categories={categories} year={selYear} month={selMonth} />
+          <ImportedSummary year={selYear} month={selMonth} />
           <GoalsSummary />
         </div>
 

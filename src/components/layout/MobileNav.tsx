@@ -8,7 +8,7 @@ import {
   LogOut,
   ClipboardCheck,
   Target,
-  Landmark,
+  Landmark, ListChecks,
   MoreHorizontal,
   Settings,
 } from "lucide-react";
@@ -26,6 +26,7 @@ const menuItems = [
   { icon: CreditCard, label: "Cartões", path: "/cards" },
   { icon: Target, label: "Metas", path: "/goals" },
   { icon: Landmark, label: "Dívidas", path: "/debts" },
+  { icon: ListChecks, label: "Importados", path: "/imported" },
   { icon: PieChart, label: "Relatórios", path: "/reports" },
   { icon: Settings, label: "Configurações", path: "/settings" },
 ];

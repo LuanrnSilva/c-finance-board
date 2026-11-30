@@ -836,6 +836,7 @@ export type Database = {
           date: string
           description: string
           dispute_note: string | null
+          expense_occurrence_id: string | null
           financing_installment_id: string | null
           household_id: string
           id: string
@@ -860,6 +861,7 @@ export type Database = {
           date?: string
           description: string
           dispute_note?: string | null
+          expense_occurrence_id?: string | null
           financing_installment_id?: string | null
           household_id: string
           id?: string
@@ -884,6 +886,7 @@ export type Database = {
           date?: string
           description?: string
           dispute_note?: string | null
+          expense_occurrence_id?: string | null
           financing_installment_id?: string | null
           household_id?: string
           id?: string
@@ -905,6 +908,13 @@ export type Database = {
             columns: ["credit_card_id"]
             isOneToOne: false
             referencedRelation: "credit_cards"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transactions_expense_occurrence_id_fkey"
+            columns: ["expense_occurrence_id"]
+            isOneToOne: false
+            referencedRelation: "expense_occurrences"
             referencedColumns: ["id"]
           },
           {
@@ -1018,6 +1028,10 @@ export type Database = {
       recurring_month_date: {
         Args: { _day: number; _month: string }
         Returns: string
+      }
+      set_expense_occurrence_paid: {
+        Args: { _id: string; _paid: boolean }
+        Returns: undefined
       }
       shares_household: { Args: { _other: string }; Returns: boolean }
     }
