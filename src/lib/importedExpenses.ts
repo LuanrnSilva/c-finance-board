@@ -33,8 +33,8 @@ export function importedMonthSummary(occ: ImportedOccurrence[], year: number, mo
 /** Installment label like "19/84" for a given occurrence month. */
 export function installmentLabel(o: ImportedOccurrence) {
   const e = o.expense;
-  if (e.type !== "parcelada" || !e.installment_total || !e.installment_current || !e.start_month) return null;
-  const [sy, sm] = e.start_month.split("-").map(Number);
+  if (e.type !== "parcelada" || !e.installment_total || !e.installment_current) return null;
+  const [sy, sm] = (e.start_month ?? o.month.slice(0, 7)).split("-").map(Number);
   const [y, m] = o.month.split("-").map(Number);
   return `${e.installment_current + (y - sy) * 12 + (m - sm)}/${e.installment_total}`;
 }

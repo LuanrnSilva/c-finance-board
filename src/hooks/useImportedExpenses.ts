@@ -51,5 +51,5 @@ export function useImportedExpenses() {
     onSettled: () => qc.invalidateQueries({ queryKey: key }),
   });
 
-  return { occurrences: query.data ?? [], loading: query.isLoading, setPaid, removeExpense };
+  return { occurrences: query.data ?? [], loading: query.isLoading, error: query.error, refetch: query.refetch, setPaid, removeExpense };
 }

@@ -17,11 +17,12 @@ const typeLabel = { avulsa: "Avulsa", parcelada: "Parcelada", recorrente: "Recor
 
 export default function Imported() {
   const [params, setParams] = useSearchParams();
-  const month = params.get("mes") ?? format(new Date(), "yyyy-MM");
+  const rawMonth = params.get("mes");
+  const month = rawMonth && /^\d{4}-(0[1-9]|1[0-2])$/.test(rawMonth) ? rawMonth : format(new Date(), "yyyy-MM");
   const [y, m] = month.split("-").map(Number);
   const current = new Date(y, m - 1, 1);
   const go = (n: number) => setParams({ mes: format(addMonths(current, n), "yyyy-MM") }, { replace: true });
-  const { occurrences, loading, setPaid, removeExpense } = useImportedExpenses();
+  const { occurrences, loading, error, refetch, setPaid, removeExpense } = useImportedExpenses();
   const list = useMemo(
     () => occurrencesInMonth(occurrences, y, m - 1).sort((a, b) => (a.expense.due_day ?? 0) - (b.expense.due_day ?? 0)),
     [occurrences, y, m]
@@ -35,7 +36,7 @@ export default function Imported() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-foreground">Gastos importados</h1>
-            <p className="text-muted-foreground">Marque cada parcela como paga para lançá-la no saldo e nos relatórios</p>
+            <p className="text-muted-foreground">Marque cada parcela como paga para lançá-la no saldo e nos relatórios. O lançamento usa a data do vencimento e a categoria Outros.</p>
           </div>
           <ImportExpensesDialog />
         </div>
@@ -59,13 +60,14 @@ export default function Imported() {
           <CardHeader><CardTitle className="text-lg">{s.count} {s.count === 1 ? "item" : "itens"} · {s.pendingCount} a pagar</CardTitle></CardHeader>
           <CardContent className="px-3 sm:px-6 space-y-1">
             {loading ? <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>
+            : error ? <div role="alert" className="text-center py-8"><p>Não foi possível carregar os gastos.</p><Button variant="outline" onClick={() => void refetch()}>Tentar novamente</Button></div>
             : list.length === 0 ? <p className="text-center py-8 text-muted-foreground">Nenhum gasto importado neste mês.</p>
             : list.map((o) => {
               const inst = installmentLabel(o);
               return (
                 <div key={o.id} className="flex items-center gap-3 py-2 border-b border-border last:border-0">
                   <Checkbox className="h-6 w-6" checked={o.paid} aria-label={`Pago: ${o.expense.description}`}
-                    onCheckedChange={(v) => setPaid.mutate({ id: o.id, paid: v === true })} />
+                    disabled={setPaid.isPending} onCheckedChange={(v) => setPaid.mutate({ id: o.id, paid: v === true })} />
                   <div className="flex-1 min-w-0">
                     <p className={`font-medium truncate ${o.paid ? "line-through text-muted-foreground" : ""}`}>{o.expense.description}</p>
                     <div className="flex flex-wrap gap-1 text-xs text-muted-foreground items-center">

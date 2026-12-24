@@ -93,7 +93,7 @@ export function monthProjection(transactions: Transaction[], today: Date = new D
   );
   const spentToDate = month.filter((t) => t.date <= todayStr).reduce((s, t) => s + t.amount, 0);
   const futureInstallments = month
-    .filter((t) => t.date > todayStr && t.installment_total != null)
+    .filter((t) => t.date > todayStr && (t.installment_total != null || t.expense_occurrence_id != null))
     .reduce((s, t) => s + t.amount, 0);
   return { spentToDate, futureInstallments, importedPending, projected: spentToDate + futureInstallments + importedPending };
 }

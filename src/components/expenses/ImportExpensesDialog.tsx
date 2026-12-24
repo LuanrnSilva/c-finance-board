@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { Fragment, useState } from "react";
 import { Loader2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ const num = (v: string) => { const n = Number(v.replace(/\./g, "").replace(",", 
 const int = (v: string) => { const n = parseInt(v, 10); return isNaN(n) ? null : n; };
 
 export function ImportExpensesDialog({ onImported }: { onImported?: () => void }) {
+  const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [rows, setRows] = useState<ImportRow[] | null>(null);
@@ -48,6 +50,7 @@ export function ImportExpensesDialog({ onImported }: { onImported?: () => void }
     const { error } = await supabase.from("expenses").insert(rows.map(toInsert));
     setLoading(false);
     if (error) return fail(error.message);
+    void qc.invalidateQueries({ queryKey: ["imported-expenses"] });
     toast({ title: `${rows.length} gastos importados` });
     setOpen(false); setRows(null); setText(""); onImported?.();
   };

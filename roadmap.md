@@ -30,3 +30,6 @@
 - [x] Adicionar cadastro, edição, pausa, encerramento e próximas cobranças em Transações.
 - [x] Testar datas mensais e regressões — 30 testes passaram; armazenamento e execução diária confirmados.
 - [ ] Validar cadastro e lançamentos reais nos dois celulares — sessão recebida vazia e renovação não encontrou a conta; requer entrar na prévia.
+# Gastos importados e edição de cartões
+- [ ] Conferir pagamentos por parcela, integração ao saldo/relatórios e projeção sem duplicação.
+- [ ] Conferir a tela Importados e edição de nome, cor, bandeira e apelido dos cartões.

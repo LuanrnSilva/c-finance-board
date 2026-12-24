@@ -22,6 +22,7 @@ export interface Transaction {
   installment_current?: number;
   installment_total?: number;
   installment_group_id?: string;
+  expense_occurrence_id?: string;
 }
 
 export interface NewTransaction {
