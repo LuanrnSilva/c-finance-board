@@ -22,6 +22,7 @@ export type Database = {
           id: string
           monthly_limit: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -57,6 +58,7 @@ export type Database = {
           user_id: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           household_id: string
@@ -101,6 +103,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           household_id: string
@@ -153,6 +156,7 @@ export type Database = {
           used_amount: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alias?: string | null
           brand: string
@@ -201,6 +205,7 @@ export type Database = {
           month: string
           paid: boolean
         }
+        ComputedFields: never
         Insert: {
           expense_id: string
           household_id: string
@@ -249,6 +254,7 @@ export type Database = {
           start_month: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -308,6 +314,7 @@ export type Database = {
           payment: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           amortization: number
           balance_after: number
@@ -370,6 +377,7 @@ export type Database = {
           interest_saved: number
           mode: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -429,6 +437,7 @@ export type Database = {
           rate_source: string
           system: string
         }
+        ComputedFields: never
         Insert: {
           bank: string
           created_at?: string
@@ -484,6 +493,7 @@ export type Database = {
           id: string
           note: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -532,6 +542,7 @@ export type Database = {
           name: string
           target_amount: number
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           created_at?: string
@@ -573,6 +584,7 @@ export type Database = {
           invited_by: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -610,6 +622,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           household_id: string
@@ -638,6 +651,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -659,6 +673,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           household_id: string
@@ -694,6 +709,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -722,6 +738,7 @@ export type Database = {
           normalized_description: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -768,6 +785,7 @@ export type Database = {
           state: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           billing_day: number
@@ -852,6 +870,7 @@ export type Database = {
           validated_at: string | null
           validated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           card_brand?: string | null
@@ -956,6 +975,7 @@ export type Database = {
           user_id: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -999,8 +1019,11 @@ export type Database = {
         Args: { _input: Json; _schedule: Json }
         Returns: string
       }
-      current_household_id: { Args: never; Returns: string }
-      ensure_household: { Args: never; Returns: string }
+      current_household_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      ensure_household: { Args: Record<PropertyKey, never>; Returns: string }
       generate_recurring_expenses: {
         Args: { _household?: string }
         Returns: number
